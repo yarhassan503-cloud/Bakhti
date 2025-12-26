@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year | Bakhti</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background: #000; /* Dark background for better neon contrast */
+            font-family: 'Arial Black', sans-serif;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Funky Moving Background */
+        .bg-animate {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background: linear-gradient(45deg, #0f0c29, #302b63, #24243e);
+            background-size: 400% 400%;
+            animation: gradient 10s ease infinite;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Ad Slots */
+        .ad-container {
+            width: 100%;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 10px 0;
+            min-height: 90px;
+            border: 1px dashed #444;
+        }
+
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 50px 20px;
+        }
+
+        /* Funky Text Style */
+        .wish-text {
+            font-size: 3.5rem;
+            text-transform: uppercase;
+            text-align: center;
+            line-height: 1.2;
+            margin: 20px 0;
+            color: #fff;
+            text-shadow: 0 0 10px #ff00ff, 0 0 20px #ff00ff, 0 0 40px #ff00ff;
+        }
+
+        .name-highlight {
+            display: block;
+            font-size: 5rem;
+            background: linear-gradient(to right, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #8b00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: rainbow 3s linear infinite;
+        }
+
+        @keyframes rainbow {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+
+        /* Image Styling */
+        .photo-container {
+            position: relative;
+            margin: 30px 0;
+        }
+
+        .photo-container img {
+            width: 250px;
+            height: 250px;
+            border-radius: 20px;
+            border: 4px solid #00ffff;
+            box-shadow: 0 0 30px #00ffff;
+            transform: rotate(-3deg);
+            transition: 0.5s;
+        }
+
+        .photo-container img:hover {
+            transform: rotate(3deg) scale(1.05);
+            box-shadow: 0 0 50px #ff00ff;
+            border-color: #ff00ff;
+        }
+
+        /* Pulsing Share Button */
+        .whatsapp-btn {
+            background: #25D366;
+            color: white;
+            padding: 20px 40px;
+            border-radius: 50px;
+            font-size: 1.5rem;
+            text-decoration: none;
+            font-weight: bold;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            animation: pulse 1.5s infinite;
+            border: none;
+            cursor: pointer;
+            margin-top: 40px;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 20px rgba(37, 211, 102, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="bg-animate"></div>
+
+    <div class="ad-container">
+        <p style="color: #555;">[TOP AD CODE HERE]</p>
+    </div>
+
+    <div class="main-content">
+        <div class="wish-text">
+            A Happy New Year <br> from
+            <span class="name-highlight">Bakhti</span>
+        </div>
+
+        <div class="photo-container">
+            <img src="bakhti.jpeg" alt="Bakhti">
+        </div>
+
+        <button class="whatsapp-btn" onclick="shareNow()">
+            🚀 SEND TO FAMILY & FRIENDS
+        </button>
+    </div>
+
+    <div class="ad-container" style="margin-top: 50px;">
+        <p style="color: #555;">[BOTTOM AD CODE HERE]</p>
+    </div>
+
+    <script>
+        // Automatic Funky Fireworks
+        function launchFirecrackers() {
+            var end = Date.now() + (10 * 1000); // 10 seconds of fireworks
+
+            (function frame() {
+                confetti({
+                    particleCount: 5,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: ['#ff0000', '#00ff00', '#0000ff', '#ffff00']
+                });
+                confetti({
+                    particleCount: 5,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: ['#ff00ff', '#00ffff', '#ffffff', '#ffaa00']
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        }
+
+        window.onload = launchFirecrackers;
+
+        function shareNow() {
+            const currentUrl = window.location.href;
+            const msg = "Check out this New Year Surprise from Bakhti! 🎆✨ \n\n" + currentUrl;
+            window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(msg));
+        }
+    </script>
+</body>
+</html>
